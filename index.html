@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Portfolio | BTS SIO</title>
+    <title>Mon Portfolio | Ryan Lajoinie | BTS SIO</title>
     <style>
         /* Couleurs et Variables */
         :root {
@@ -15,6 +15,7 @@
 
         /* Reset & Base */
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             line-height: 1.6; 
@@ -42,7 +43,7 @@
         nav ul li a:hover { color: var(--primary); }
 
         /* Sections */
-        section { padding: 80px 10% 40px; min-height: 50vh; }
+        section { padding: 100px 10% 60px; min-height: 50vh; }
         .hero { 
             height: 100vh; 
             display: flex; 
@@ -54,6 +55,9 @@
             color: white;
         }
         .hero h2 { font-size: 3rem; margin-bottom: 1rem; }
+
+        h2 { text-align: center; margin-bottom: 10px; }
+        .underline { width: 60px; height: 4px; background: var(--primary); margin: 0 auto 30px; border-radius: 2px; }
 
         /* Grille Projets */
         .grid {
@@ -70,21 +74,55 @@
             border-top: 4px solid var(--primary);
         }
 
-        /* Compétences */
-        .skills-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        /* Compétences lefkeglzlgle*/
+        .skills-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
         .skill-badge {
             background: #e2e8f0;
-            padding: 5px 15px;
+            padding: 8px 20px;
             border-radius: 20px;
             font-size: 0.9rem;
+            font-weight: 500;
         }
+
+        /* Image Responsive */
+        .img-container {
+            text-align: center;
+            margin-top: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .responsive-img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            display: block;
+            margin: 0 auto;
+        }
+        .btn-pdf {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 15px;
+        background-color: var(--primary);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+    .btn-pdf:hover {
+        background-color: var(--dark);
+    }
 
         footer { text-align: center; padding: 2rem; background: var(--dark); color: white; }
 
         /* Mobile */
         @media (max-width: 768px) {
             nav ul { display: none; }
-            .hero h2 { font-size: 2rem; }
+            .hero h2 { font-size: 2.2rem; }
+            section { padding: 80px 5% 40px; }
         }
     </style>
 </head>
@@ -97,7 +135,7 @@
             <li><a href="#presentation">Présentation</a></li>
             <li><a href="#projets">Projets</a></li>
             <li><a href="#competences">Compétences</a></li>
-            <li><a href="#tableau">tableau</a></li>
+            <li><a href="#synthese">Tableau</a></li>
         </ul>
     </nav>
 
@@ -108,28 +146,68 @@
 
     <section id="presentation">
         <h2>À propos de moi</h2>
-        <hr style="width: 50px; border: 2px solid var(--primary); margin: 10px 0;">
-        <p>Actuellement en formation BTS SIO, je me passionne pour le développement informatique et la cybersécurité. Mon objectif est de devenir [Ton Métier Cible].</p>
+        <div class="underline"></div>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto;">Actuellement en formation BTS SIO au Lycée Ozenne, je me passionne pour le développement informatique et la cybersécurité. Mon objectif est de devenir développeur d'applications.</p>
     </section>
 
     <section id="projets">
         <h2>Mes Projets / Stages</h2>
+        <div class="underline"></div>
         <div class="grid">
             <div class="card">
-                <h3>Application Web</h3>
-                <p>Développement d'une interface de gestion de stock pour une entreprise fictive.</p>
+                <h3>Site GSB</h3>
+                <p>Développement d'un site de gestion de frais.</p>
+                <br>
                 <strong>Technos: HTML, CSS, PHP, SQL</strong>
+                <br>
+        <a href="GSB.pdf" target="_blank" class="btn-pdf">📄 Voir Documentation Technique</a>
             </div>
             <div class="card">
                 <h3>Stage de 1ère année</h3>
                 <p>Développement d'un site de recherche au sein de l'hôpital de Tulle.</p>
-                <strong>HTML, CSS, PHP, SQL</strong>
+                <br>
+                <strong>Technos: HTML, CSS, PHP, SQL</strong>
+                <br>
+        <a href="Rapport.pdf" target="_blank" class="btn-pdf">📄 Voir rapport de stage</a>
+            </div>
+             <div class="card">
+                <h3>Stage de 2ème année (plugin)</h3>
+                <p>Développement d'un plugin wordpress pour simuler un prêt immobilier.</p>
+                <br>
+                <strong>Technos: HTML, CSS, PHP, JAVA, wordpress</strong>
+                <br>
+        <a href="stage2.pdf" target="_blank" class="btn-pdf">📄 Voir rapport de stage</a>
+            </div>
+             <div class="card">
+                <h3>Stage de 2ème année (répertoire d'erreur)</h3>
+                <p>Développement d'un répertoire d'erreur au format json.</p>
+                <br>
+                <strong>Technos: HTML, CSS, PHP, JSON</strong>
+                <br>
+        <a href="stage2.pdf" target="_blank" class="btn-pdf">📄 Voir rapport de stage</a>
+            </div>
+             <div class="card">
+                <h3>Site vitrine BTS SAM</h3>
+                <p>Création d'un site vitrine pour une entreprise fictive créer par un groupe de BTS SAM.</p>
+                <br>
+                <strong>Technos: HTML, CSS</strong>
+                <br>
+        <a href="SAM.pdf" target="_blank" class="btn-pdf">📄 Voir Cahier des charges techniques</a>
+            </div>
+             <div class="card">
+                <h3>Mission Forma 2</h3>
+                <p>Développement d'un site de gestion de formation sous le modèle MVC.</p>
+                <br>
+                <strong>Technos: HTML, CSS, PHP, SQL</strong>
+                <br>
+        <a href="Forma.pdf" target="_blank" class="btn-pdf">📄 Voir Documentation Technique</a>
             </div>
         </div>
     </section>
 
     <section id="competences">
         <h2>Compétences Techniques</h2>
+        <div class="underline"></div>
         <div class="skills-list">
             <span class="skill-badge">HTML / CSS</span>
             <span class="skill-badge">PHP / MySQL</span>
@@ -137,8 +215,17 @@
             <span class="skill-badge">Cybersécurité</span>
         </div>
     </section>
-    <section id="tableau">
-        <h2>Tableau de Compétences</h2>
+
+    <section id="synthese">
+        <h2>Tableau de Synthèse</h2>
+        <div class="underline"></div>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto;">
+            Voici le récapitulatif de mes réalisations professionnelles et des compétences mises en œuvre durant ma formation (Session 2025).
+        </p>
+        
+        <div class="img-container">
+            <img src="tableau.png" alt="Tableau de synthèse - Ryan Lajoinie" class="responsive-img">
+        </div>
     </section>
 
     <footer>
