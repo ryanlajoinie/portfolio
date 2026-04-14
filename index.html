@@ -3,47 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Portfolio | Ryan Lajoinie | BTS SIO</title>
+    <title>Mon Portfolio Ryan Lajoinie BTS SIO</title>
     <style>
-        /* Couleurs et Variables */
+        /* Variables de design moderne */
         :root {
-            --primary: #2563eb;
-            --dark: #1e293b;
-            --light: #f8fafc;
-            --accent: #3b82f6;
+            --primary: #6366f1; /* Indigo moderne */
+            --secondary: #a855f7; /* Violet */
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1e38 100%);
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
         }
 
         /* Reset & Base */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
+        
         body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            font-family: 'Inter', system-ui, -apple-system, sans-serif; 
             line-height: 1.6; 
-            background-color: var(--light); 
-            color: var(--dark);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            overflow-x: hidden;
         }
 
-        /* Navigation */
+        /* Navigation Style "Flottante" */
         nav {
-            background: white;
-            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 1.2rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: fixed;
             width: 100%;
             top: 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 1px solid var(--glass-border);
             z-index: 1000;
         }
-        nav h1 { font-size: 1.5rem; color: var(--primary); }
-        nav ul { display: flex; list-style: none; }
-        nav ul li { margin-left: 20px; }
-        nav ul li a { text-decoration: none; color: var(--dark); font-weight: 500; transition: 0.3s; }
+        nav h1 { 
+            font-size: 1.4rem; 
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav ul li a { 
+            text-decoration: none; 
+            color: var(--text-dim); 
+            font-weight: 500; 
+            font-size: 0.9rem;
+            transition: 0.3s; 
+        }
         nav ul li a:hover { color: var(--primary); }
 
         /* Sections */
-        section { padding: 100px 10% 60px; min-height: 50vh; }
+        section { padding: 120px 10% 80px; min-height: 60vh; }
+
+        /* Hero Section Impactante */
         .hero { 
             height: 100vh; 
             display: flex; 
@@ -51,78 +71,115 @@
             justify-content: center; 
             align-items: center; 
             text-align: center;
-            background: linear-gradient(135deg, #2563eb 0%, #1e293b 100%);
-            color: white;
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
         }
-        .hero h2 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero h2 { 
+            font-size: clamp(2.5rem, 8vw, 4.5rem); 
+            margin-bottom: 1rem; 
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+        .hero p { color: var(--text-dim); font-size: 1.2rem; font-weight: 300; }
 
-        h2 { text-align: center; margin-bottom: 10px; }
-        .underline { width: 60px; height: 4px; background: var(--primary); margin: 0 auto 30px; border-radius: 2px; }
+        h2 { text-align: center; margin-bottom: 10px; font-size: 2.2rem; }
+        .underline { 
+            width: 40px; height: 4px; 
+            background: linear-gradient(to right, var(--primary), var(--secondary)); 
+            margin: 0 auto 40px; border-radius: 10px; 
+        }
 
-        /* Grille Projets */
+        /* Grille Projets Style Glass */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
             margin-top: 20px;
         }
         .card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border-top: 4px solid var(--primary);
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(5px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.3rem; }
+        .card p { color: var(--text-dim); font-size: 0.95rem; }
+        .card strong { color: var(--text-main); font-size: 0.85rem; font-family: monospace; }
+
+        /* Bouton PDF Stylisé */
+        .btn-pdf {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        .btn-pdf:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
         }
 
-        /* Compétences lefkeglzlgle*/
-        .skills-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        /* Compétences Badges */
+        .skills-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
         .skill-badge {
-            background: #e2e8f0;
-            padding: 8px 20px;
-            border-radius: 20px;
+            background: var(--glass);
+            padding: 10px 22px;
+            border-radius: 100px;
+            border: 1px solid var(--glass-border);
             font-size: 0.9rem;
             font-weight: 500;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+        .skill-badge:hover {
+            background: var(--primary);
+            border-color: var(--primary);
         }
 
-        /* Image Responsive */
+        /* Image Responsive & Container */
         .img-container {
-            text-align: center;
             margin-top: 30px;
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background: var(--glass);
+            padding: 20px;
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
         }
         .responsive-img {
             max-width: 100%;
             height: auto;
-            border: 1px solid #ddd;
+            border-radius: 12px;
             display: block;
             margin: 0 auto;
+            opacity: 0.9;
         }
-        .btn-pdf {
-        display: inline-block;
-        margin-top: 15px;
-        padding: 8px 15px;
-        background-color: var(--primary);
-        color: white;
-        text-decoration: none;
-        border-radius: 5px;
-        font-size: 0.85rem;
-        font-weight: bold;
-        transition: background 0.3s;
-    }
-    .btn-pdf:hover {
-        background-color: var(--dark);
-    }
 
-        footer { text-align: center; padding: 2rem; background: var(--dark); color: white; }
+        footer { 
+            text-align: center; 
+            padding: 4rem 2rem; 
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
 
         /* Mobile */
         @media (max-width: 768px) {
             nav ul { display: none; }
-            .hero h2 { font-size: 2.2rem; }
-            section { padding: 80px 5% 40px; }
+            section { padding: 100px 5% 60px; }
+            .hero h2 { font-size: 2.8rem; }
         }
     </style>
 </head>
@@ -140,14 +197,17 @@
     </nav>
 
     <section id="accueil" class="hero">
-        <h2>Étudiant en BTS SIO</h2>
+        <h2>Ryan Lajoinie - Étudiant en BTS SIO</h2>
         <p>Option SLAM (Solutions Logicielles et Applications Métier)</p>
     </section>
 
     <section id="presentation">
         <h2>À propos de moi</h2>
         <div class="underline"></div>
-        <p style="text-align: center; max-width: 800px; margin: 0 auto;">Actuellement en formation BTS SIO au Lycée Ozenne, je me passionne pour le développement informatique et la cybersécurité. Mon objectif est de devenir développeur d'applications.</p>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto; line-height: 1.8;">
+            Actuellement étudiant en deuxième année de <strong>BTS SIO (Services Informatiques aux Organisations)</strong> au Lycée Ozenne, je me suis spécialisé en option <strong>SLAM</strong> (Solutions Logicielles et Applications Métier).<br><br>
+            Passionné par la conception et le développement d'applications, mon parcours m'a permis d'acquérir des bases solides en développement Web et logiciel, tout en me sensibilisant aux enjeux de la cybersécurité et de la gestion de projets.<br><br>
+        </p>
     </section>
 
     <section id="projets">
@@ -160,7 +220,7 @@
                 <br>
                 <strong>Technos: HTML, CSS, PHP, SQL</strong>
                 <br>
-        <a href="GSB.pdf" target="_blank" class="btn-pdf">📄 Voir Documentation Technique</a>
+                <a href="GSB.pdf" target="_blank" class="btn-pdf">Voir Documentation Technique</a>
             </div>
             <div class="card">
                 <h3>Stage de 1ère année</h3>
@@ -168,39 +228,39 @@
                 <br>
                 <strong>Technos: HTML, CSS, PHP, SQL</strong>
                 <br>
-        <a href="Rapport.pdf" target="_blank" class="btn-pdf">📄 Voir rapport de stage</a>
+                <a href="Rapport.pdf" target="_blank" class="btn-pdf">Voir rapport de stage</a>
             </div>
-             <div class="card">
+            <div class="card">
                 <h3>Stage de 2ème année (plugin)</h3>
                 <p>Développement d'un plugin wordpress pour simuler un prêt immobilier.</p>
                 <br>
                 <strong>Technos: HTML, CSS, PHP, JAVA, wordpress</strong>
                 <br>
-        <a href="stage2.pdf" target="_blank" class="btn-pdf">📄 Voir rapport de stage</a>
+                <a href="stage2.pdf" target="_blank" class="btn-pdf">Voir rapport de stage</a>
             </div>
-             <div class="card">
+            <div class="card">
                 <h3>Stage de 2ème année (répertoire d'erreur)</h3>
                 <p>Développement d'un répertoire d'erreur au format json.</p>
                 <br>
                 <strong>Technos: HTML, CSS, PHP, JSON</strong>
                 <br>
-        <a href="stage2.pdf" target="_blank" class="btn-pdf">📄 Voir rapport de stage</a>
+                <a href="stage2.pdf" target="_blank" class="btn-pdf">Voir rapport de stage</a>
             </div>
-             <div class="card">
+            <div class="card">
                 <h3>Site vitrine BTS SAM</h3>
                 <p>Création d'un site vitrine pour une entreprise fictive créer par un groupe de BTS SAM.</p>
                 <br>
                 <strong>Technos: HTML, CSS</strong>
                 <br>
-        <a href="SAM.pdf" target="_blank" class="btn-pdf">📄 Voir Cahier des charges techniques</a>
+                <a href="SAM.pdf" target="_blank" class="btn-pdf">Voir Cahier des charges techniques</a>
             </div>
-             <div class="card">
+            <div class="card">
                 <h3>Mission Forma 2</h3>
                 <p>Développement d'un site de gestion de formation sous le modèle MVC.</p>
                 <br>
                 <strong>Technos: HTML, CSS, PHP, SQL</strong>
                 <br>
-        <a href="Forma.pdf" target="_blank" class="btn-pdf">📄 Voir Documentation Technique</a>
+                <a href="Forma.pdf" target="_blank" class="btn-pdf">Voir Documentation Technique</a>
             </div>
         </div>
     </section>
@@ -213,6 +273,7 @@
             <span class="skill-badge">PHP / MySQL</span>
             <span class="skill-badge">Java / Kotlin</span>
             <span class="skill-badge">Cybersécurité</span>
+            <span class="skill-badge">JS / JSON</span>
         </div>
     </section>
 
